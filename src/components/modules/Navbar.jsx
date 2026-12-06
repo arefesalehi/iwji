@@ -1069,78 +1069,94 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
   const router = useRouter()
   const { t, i18n: i18nextInstance } = useTranslation('navbar')
 
-  // تغییر جهت صفحه و ذخیره زبان
+  // مقداردهی اولیه زبان از i18n و تنظیم نمایش
+   useEffect(() => {
+    const current = (i18nextInstance && i18nextInstance.language) ? i18nextInstance.language : 'fa'
+    const code = current.startsWith('en') ? 'en' : 'fa'
+    setLangCode(code)
+    setLng(code === 'fa' ? (t('persian') || 'فارسی') : (t('english') || 'English'))
+    applyDirection(code)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  //   مقداردهی اولیه زبان
+  useEffect(() => {
+    try {
+      // اول از localStorage بخون
+      const savedLang =
+        typeof window !== 'undefined'
+          ? localStorage.getItem('NEXT_LOCALE')
+          : null
+
+      // اگر نبود از i18n بخون، اگر نبود دیفالت fa
+      const current = savedLang || normalizedInitialLocale || 'fa'
+      const code = current.startsWith('en') ? 'en' : 'fa'
+
+      // تغییر زبان i18n
+      i18nextInstance.changeLanguage(code)
+
+      setLangCode(code)
+      setLng(
+        code === 'fa' ? t('persian') || 'فارسی' : t('english') || 'English',
+      )
+      applyDirection(code)
+    } catch (err) {
+      console.error('init lang error:', err)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   const applyDirection = (code) => {
     const dir = code === 'fa' ? 'rtl' : 'ltr'
-
     try {
       document.documentElement.lang = code
       document.documentElement.dir = dir
-
+      // optional: بدنه هم کلاس اضافه کن تا در CSS از آن استفاده کنی
       document.body.classList.remove('rtl', 'ltr')
       document.body.classList.add(dir)
-
-      localStorage.setItem('NEXT_LOCALE', code)
-
+      // ذخیره انتخاب کاربر
+      try {
+        localStorage.setItem('NEXT_LOCALE', code)
+      } catch (e) {}
       document.cookie = `NEXT_LOCALE=${code}; path=/; max-age=${
         60 * 60 * 24 * 365
       }`
     } catch (err) {
-      console.error('apply direction error:', err)
+      // در SSR یا حالت‌های خاص ممکن است خطا بیاید — نادیده گرفته می‌شود
     }
   }
 
-  // مقداردهی اولیه زبان
-  useEffect(() => {
-    const initLanguage = async () => {
-      try {
-        const savedLang =
-          typeof window !== 'undefined'
-            ? localStorage.getItem('NEXT_LOCALE')
-            : null
-
-        const current = savedLang || normalizedInitialLocale || 'fa'
-        const code = current.startsWith('en') ? 'en' : 'fa'
-
-        await i18nextInstance.changeLanguage(code)
-
-        setLng(
-          code === 'fa'
-            ? t('persian') || 'فارسی'
-            : t('english') || 'English',
-        )
-
-        applyDirection(code)
-      } catch (err) {
-        console.error('init lang error:', err)
-      }
-    }
-
-    initLanguage()
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  // تغییر زبان
+  // تغییر زبان هنگام انتخاب کاربر
   const handleChangeLang = async (code) => {
     if (!code) return
-
     try {
-      await i18nextInstance.changeLanguage(code)
+      await i18n.changeLanguage(code)
+      setLangCode(code)
 
       setLng(
-        code === 'fa'
-          ? t('persian') || 'فارسی'
-          : t('english') || 'English',
+        code === 'fa' ? t('persian') || 'فارسی' : t('english') || 'English',
       )
 
       applyDirection(code)
       setShowLng(false)
     } catch (err) {
-      console.error('changeLanguage error:', err)
+      console.error('changeLanguage error', err)
     }
   }
 
+  // Close menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        closeAllMenus()
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [])
   // بستن کامل منوی موبایل
   const closeAllMenus = () => {
     setIsMenuOpen(false)
