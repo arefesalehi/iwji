@@ -253,7 +253,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                   {/* Main menu */}
                   {!isAnyMobileSubmenuOpen && (
                     <div
-                      className={`top-5 ${mobileMenuPosition} z-50 fixed bg-white opacity-100 rounded-xl w-[3200px] h-[750px] overflow-y-auto scale-95 transition-all duration-300 ease-in-out delay-150 transform`}
+                      className={`top-5 ${mobileMenuPosition} z-50 fixed bg-white opacity-100 rounded-xl w-[320px] h-[750px] overflow-y-auto scale-95 transition-all duration-300 ease-in-out delay-150 transform`}
                     >
                       <div className="mx-10 py-5 border-gray-200 border-b-2 text-gray-700">
                         <Link href="/" onClick={closeAllMenus}>
