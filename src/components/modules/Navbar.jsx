@@ -1149,7 +1149,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
   }
 
    const mobileMenuPosition =
-  i18nextInstance.dir() === 'rtl' ? 'right-3' : 'left-3'
+  i18nextInstance.language === 'fa' ? 'right-3' : 'left-3'
 
   // باز کردن منوی موبایل
   const openMobileMenu = () => {
