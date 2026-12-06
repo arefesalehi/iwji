@@ -92,13 +92,9 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
   useEffect(() => {
     const initLanguage = async () => {
       try {
-        const savedLang =
-          typeof window !== 'undefined'
-            ? localStorage.getItem('NEXT_LOCALE')
-            : null
-
-        const current = savedLang || normalizedInitialLocale || 'fa'
-        const code = current.startsWith('en') ? 'en' : 'fa'
+        // The server-rendered locale comes from the NEXT_LOCALE cookie.
+        // Do not let stale localStorage override it and switch translations back.
+        const code = normalizedInitialLocale || 'fa'
 
         await i18nextInstance.changeLanguage(code)
         setLangCode(code)
