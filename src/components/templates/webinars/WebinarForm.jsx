@@ -137,7 +137,7 @@ const WebinarForm = ({user}) => {
               >
                 {t('fullName')}
               </span>{' '}
-              <span>{user.name}</span>{' '}
+              <span>{user?.name}</span>{' '}
             </div>
             <div className="pt-2 pb-3">
               <span
@@ -148,7 +148,7 @@ const WebinarForm = ({user}) => {
                 {' '}
                 {t('phoneLabel')}
               </span>{' '}
-              <span>{user.phone}</span>
+              <span>{user?.phone}</span>
             </div>
             <div className="pt-2 pb-3">
               <span
@@ -158,7 +158,7 @@ const WebinarForm = ({user}) => {
               >
                 {t('emailLabel')}
               </span>{' '}
-              <span>{user.email}</span>
+              <span>{user?.email}</span>
             </div>
           </div>
         </div>
