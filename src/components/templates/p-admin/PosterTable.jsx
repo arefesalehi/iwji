@@ -35,9 +35,6 @@ const PosterTable = ({ posters = [], onDelete }) => {
           <thead className="bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-400 text-xs uppercase">
             <tr>
               <th scope="col" className="px-6 py-3">
-                Default image
-              </th>
-              <th scope="col" className="px-6 py-3">
                 نام تصویر
               </th>
               <th scope="col" className="px-6 py-3">
@@ -70,16 +67,6 @@ const PosterTable = ({ posters = [], onDelete }) => {
                   >
                     {poster.title}
                   </th>
-                  <td className="px-6 py-4">
-                    <Image
-                      src={fallbackSrc}
-                      alt="Default poster"
-                      className="rounded-lg w-[150px] h-[100px] object-cover"
-                      width={300}
-                      height={100}
-                      unoptimized
-                    />
-                  </td>
                   <td className="px-6 py-4">
                     {poster.posterImg_xl ? (
                       <Image

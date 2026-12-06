@@ -11,9 +11,16 @@ import ResponsivePoster from '@/components/templates/index/ResponsivePoster'
 
 const Header = ({ posters }) => {
   const { t } = useTranslation()
-  const items = Array.isArray(posters) ? posters.filter(Boolean) : []
-
-  if (!items.length) return null
+  const uploadedPosters = Array.isArray(posters) ? posters.filter(Boolean) : []
+  const fallbackPoster = {
+    _id: 'default-poster',
+    title: 'IWJI',
+    posterImg_sm: '/images/how-to-weld-menu-fallback.webp',
+    posterImg_md: '/images/how-to-weld-menu-fallback.webp',
+    posterImg_lg: '/images/how-to-weld-menu-fallback.webp',
+    posterImg_xl: '/images/how-to-weld-menu-fallback.webp',
+  }
+  const items = [fallbackPoster, ...uploadedPosters]
 
   return (
     <div className="relative bg-yellow-100 w-full h-[610px]">
