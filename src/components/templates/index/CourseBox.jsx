@@ -3,7 +3,7 @@ import Link from 'next/link'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
-const fallbackImage = '/images/how-to-weld-menu-fallback.webp'
+const fallbackImage = '/images/how-to-weld-menu-course-fallback.jpg'
 
 const CourseBox = ({ course }) => {
   const { t } = useTranslation('coursebox')
@@ -12,16 +12,20 @@ const CourseBox = ({ course }) => {
   return (
     <div className="flex justify-center items-center">
       <div className="bg-white dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700 rounded-lg w-[300px] max-w-sm">
-        <a href="#">
+        <a href="#" className="block">
+          <div
+            className="bg-center bg-cover rounded-t-lg w-full h-[220px] overflow-hidden"
+            style={{ backgroundImage: `url(${fallbackImage})` }}
+          >
           <img
-            className="rounded-t-lg w-full h-[220px]"
+            className="rounded-t-lg w-full h-full object-cover"
             src={course.img || fallbackImage}
             alt={course.name || 'Course'}
             onError={(event) => {
-              event.currentTarget.onerror = null
-              event.currentTarget.src = fallbackImage
+              event.currentTarget.style.display = 'none'
             }}
           />
+          </div>
         </a>
         <div className="p-5">
           <a href="#">
