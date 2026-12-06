@@ -3,6 +3,8 @@ import Link from 'next/link'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
+const fallbackImage = '/images/how-to-weld-menu-fallback.webp'
+
 const CourseBox = ({ course }) => {
   const { t } = useTranslation('coursebox')
   if (!course) return null
@@ -13,8 +15,12 @@ const CourseBox = ({ course }) => {
         <a href="#">
           <img
             className="rounded-t-lg w-full h-[220px]"
-            src={course.img || '/images/rob-lambert-9Q_pLLP_jmA-unsplash.jpg'}
-            alt="PICO"
+            src={course.img || fallbackImage}
+            alt={course.name || 'Course'}
+            onError={(event) => {
+              event.currentTarget.onerror = null
+              event.currentTarget.src = fallbackImage
+            }}
           />
         </a>
         <div className="p-5">
