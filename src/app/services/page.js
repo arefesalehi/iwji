@@ -7,7 +7,7 @@ const page = () => {
     const { t } = useTranslation('services')
     return (
         <>
-            <BreadCrumb title={t('breadcrumb')} img='/images/fakurian-design-lOl78pdT9hc-unsplash.jpg' />
+            <BreadCrumb title={t('breadcrumb')} img='/images/fakurian-design-lOl78pdT9hc-unsplash.jpg' hideImageOnMobile />
             <SingleService
                 title={t('title1')}
                 desc1={t('desc1')}

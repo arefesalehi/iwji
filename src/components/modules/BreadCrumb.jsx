@@ -1,11 +1,11 @@
 import React from "react";
 
-const BreadCrumb = ({ title, img }) => {
+const BreadCrumb = ({ title, img, hideImageOnMobile = false }) => {
   return (
     <div className="relative bg-red-500 w-full overflow-hidden">
       {/* تصویر پس‌زمینه */}
       <div
-        className="absolute inset-0 bg-cover bg-center"
+        className={`absolute inset-0 bg-cover bg-center ${hideImageOnMobile ? 'hidden md:block' : ''}`}
         style={{ backgroundImage: `url(${img})` }}
       ></div>
 
