@@ -1042,8 +1042,6 @@
 
 
 
-
-
 'use client'
 
 import { ArrowLeftIcon } from '@heroicons/react/24/solid'
@@ -1061,138 +1059,138 @@ import { useTranslation } from 'react-i18next'
 const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
   const normalizedInitialLocale = initialLocale === 'en' ? 'en' : 'fa'
 
+  const [langCode, setLangCode] = useState(normalizedInitialLocale)
   const [lng, setLng] = useState('زبان')
+
+  // Mobile menu
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [mobilePage, setMobilePage] = useState('main')
+
+  // Desktop language menu
   const [showLng, setShowLng] = useState(false)
 
   const router = useRouter()
   const { t, i18n: i18nextInstance } = useTranslation('navbar')
 
-  // مقداردهی اولیه زبان از i18n و تنظیم نمایش
-   useEffect(() => {
-    const current = (i18nextInstance && i18nextInstance.language) ? i18nextInstance.language : 'fa'
-    const code = current.startsWith('en') ? 'en' : 'fa'
-    setLangCode(code)
-    setLng(code === 'fa' ? (t('persian') || 'فارسی') : (t('english') || 'English'))
-    applyDirection(code)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  //   مقداردهی اولیه زبان
-  useEffect(() => {
-    try {
-      // اول از localStorage بخون
-      const savedLang =
-        typeof window !== 'undefined'
-          ? localStorage.getItem('NEXT_LOCALE')
-          : null
-
-      // اگر نبود از i18n بخون، اگر نبود دیفالت fa
-      const current = savedLang || normalizedInitialLocale || 'fa'
-      const code = current.startsWith('en') ? 'en' : 'fa'
-
-      // تغییر زبان i18n
-      i18nextInstance.changeLanguage(code)
-
-      setLangCode(code)
-      setLng(
-        code === 'fa' ? t('persian') || 'فارسی' : t('english') || 'English',
-      )
-      applyDirection(code)
-    } catch (err) {
-      console.error('init lang error:', err)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  // ================= LANGUAGE =================
 
   const applyDirection = (code) => {
     const dir = code === 'fa' ? 'rtl' : 'ltr'
+
     try {
       document.documentElement.lang = code
       document.documentElement.dir = dir
-      // optional: بدنه هم کلاس اضافه کن تا در CSS از آن استفاده کنی
+
       document.body.classList.remove('rtl', 'ltr')
       document.body.classList.add(dir)
-      // ذخیره انتخاب کاربر
-      try {
-        localStorage.setItem('NEXT_LOCALE', code)
-      } catch (e) {}
+
+      localStorage.setItem('NEXT_LOCALE', code)
+
       document.cookie = `NEXT_LOCALE=${code}; path=/; max-age=${
         60 * 60 * 24 * 365
       }`
     } catch (err) {
-      // در SSR یا حالت‌های خاص ممکن است خطا بیاید — نادیده گرفته می‌شود
+      console.error('apply direction error:', err)
     }
   }
 
-  // تغییر زبان هنگام انتخاب کاربر
+  // Initial language
+  useEffect(() => {
+    const initLanguage = async () => {
+      try {
+        const savedLang =
+          typeof window !== 'undefined'
+            ? localStorage.getItem('NEXT_LOCALE')
+            : null
+
+        const current = savedLang || normalizedInitialLocale || 'fa'
+        const code = current.startsWith('en') ? 'en' : 'fa'
+
+        await i18nextInstance.changeLanguage(code)
+
+        setLangCode(code)
+
+        setLng(
+          code === 'fa'
+            ? i18nextInstance.t('persian', { ns: 'navbar' }) || 'فارسی'
+            : i18nextInstance.t('english', { ns: 'navbar' }) || 'English',
+        )
+
+        applyDirection(code)
+      } catch (err) {
+        console.error('init lang error:', err)
+      }
+    }
+
+    initLanguage()
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Change language
   const handleChangeLang = async (code) => {
     if (!code) return
+
     try {
-      await i18n.changeLanguage(code)
+      await i18nextInstance.changeLanguage(code)
+
       setLangCode(code)
 
       setLng(
-        code === 'fa' ? t('persian') || 'فارسی' : t('english') || 'English',
+        code === 'fa'
+          ? i18nextInstance.t('persian', { ns: 'navbar' }) || 'فارسی'
+          : i18nextInstance.t('english', { ns: 'navbar' }) || 'English',
       )
 
       applyDirection(code)
       setShowLng(false)
     } catch (err) {
-      console.error('changeLanguage error', err)
+      console.error('changeLanguage error:', err)
     }
   }
 
-  // Close menu when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (menuRef.current && !menuRef.current.contains(event.target)) {
-        closeAllMenus()
-      }
-    }
+  // ================= MOBILE MENU =================
 
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-    }
-  }, [])
-  // بستن کامل منوی موبایل
+  // Menu position changes according to language
+  const mobileMenuPosition = langCode === 'fa' ? 'right-3' : 'left-3'
+
+  // Forward arrow direction
+  const mobileForwardArrowClass =
+    langCode === 'fa' ? 'w-5 h-5' : 'w-5 h-5 rotate-180'
+
+  // Back arrow direction
+  const mobileBackArrowClass =
+    langCode === 'fa' ? 'w-5 h-5 rotate-180' : 'w-5 h-5'
+
+  // Common submenu style
+  const mobileSubmenuClass = `top-5 ${mobileMenuPosition} z-50 fixed bg-white rounded-xl w-[280px] h-[750px] overflow-y-auto`
+
+  // Close all mobile menus
   const closeAllMenus = () => {
     setIsMenuOpen(false)
     setMobilePage('main')
     setShowLng(false)
   }
 
-   const mobileMenuPosition =
-  i18nextInstance.language === 'fa' ? 'right-3' : 'left-3'
-
-  // باز کردن منوی موبایل
+  // Open mobile menu
   const openMobileMenu = () => {
     setMobilePage('main')
     setIsMenuOpen(true)
   }
 
-  
-  // استایل مشترک زیرمنوها
-  const mobileSubmenuClass =
-    `top-5  ${mobileMenuPosition} z-50 fixed bg-white rounded-xl w-[280px] h-[750px] overflow-y-auto`
-
-  // هدر مشترک زیرمنوها
+  // Common submenu header
   const renderMobileHeader = (title, onBack) => (
     <div className="flex items-center mx-10 py-5 border-gray-200 border-b-2 text-gray-700">
-      <span
-        onClick={onBack}
-        className="ml-3 cursor-pointer"
-      >
-        <ArrowLeftIcon className="w-5 h-5 rotate-180" />
+      <span onClick={onBack} className="ml-3 cursor-pointer">
+        <ArrowLeftIcon className={mobileBackArrowClass} />
       </span>
 
       {title}
     </div>
   )
 
-  // خروج از حساب کاربری
+  // ================= LOGOUT =================
+
   const logout = () => {
     swal({
       title: 'ایا از خروج اطمینان دارید ؟',
@@ -1225,7 +1223,8 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
 
           <div className="flex basis-3/4">
 
-            {/* Mobile menu toggle */}
+            {/* ================= MOBILE MENU BUTTON ================= */}
+
             <div
               onClick={openMobileMenu}
               className="lg:hidden relative flex justify-center items-center bg-gray-200 p-2 rounded-lg text-red-800 text-xl cursor-pointer"
@@ -1246,7 +1245,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                 {/* Main menu */}
                 {mobilePage === 'main' && (
                   <div
-                    className={`top-5  ${mobileMenuPosition} z-50 fixed bg-white opacity-100 rounded-xl w-[280px] h-[750px] overflow-y-auto scale-95 transition-all duration-300 ease-in-out delay-150 transform`}
+                    className={`top-5 ${mobileMenuPosition} z-50 fixed bg-white opacity-100 rounded-xl w-[280px] h-[750px] overflow-y-auto scale-95 transition-all duration-300 ease-in-out delay-150 transform`}
                   >
 
                     {/* Home */}
@@ -1264,7 +1263,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                         onClick={() => setMobilePage('courses')}
                         className="bg-gray-200 p-3 rounded-lg cursor-pointer"
                       >
-                        <ArrowLeftIcon className="w-5 h-5" />
+                        <ArrowLeftIcon className={mobileForwardArrowClass} />
                       </span>
                     </div>
 
@@ -1276,7 +1275,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                         onClick={() => setMobilePage('webinars')}
                         className="bg-gray-200 p-3 rounded-lg cursor-pointer"
                       >
-                        <ArrowLeftIcon className="w-5 h-5" />
+                        <ArrowLeftIcon className={mobileForwardArrowClass} />
                       </span>
                     </div>
 
@@ -1295,7 +1294,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                         onClick={() => setMobilePage('services')}
                         className="bg-gray-200 p-3 rounded-lg cursor-pointer"
                       >
-                        <ArrowLeftIcon className="w-5 h-5" />
+                        <ArrowLeftIcon className={mobileForwardArrowClass} />
                       </span>
                     </div>
 
@@ -1307,11 +1306,11 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                         onClick={() => setMobilePage('membership')}
                         className="bg-gray-200 p-3 rounded-lg cursor-pointer"
                       >
-                        <ArrowLeftIcon className="w-5 h-5" />
+                        <ArrowLeftIcon className={mobileForwardArrowClass} />
                       </span>
                     </div>
 
-                    {/* About us */}
+                    {/* About Us */}
                     <div className="flex justify-between items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
                       <p>{t('aboutUs')}</p>
 
@@ -1319,7 +1318,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                         onClick={() => setMobilePage('about')}
                         className="bg-gray-200 p-3 rounded-lg cursor-pointer"
                       >
-                        <ArrowLeftIcon className="w-5 h-5" />
+                        <ArrowLeftIcon className={mobileForwardArrowClass} />
                       </span>
                     </div>
 
@@ -1331,9 +1330,10 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                         onClick={() => setMobilePage('language')}
                         className="bg-gray-200 p-3 rounded-lg cursor-pointer"
                       >
-                        <ArrowLeftIcon className="w-5 h-5" />
+                        <ArrowLeftIcon className={mobileForwardArrowClass} />
                       </span>
                     </div>
+
                   </div>
                 )}
 
@@ -1355,7 +1355,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                         onClick={() => setMobilePage('internationalCourses')}
                         className="bg-gray-200 p-3 rounded-lg cursor-pointer"
                       >
-                        <ArrowLeftIcon className="w-5 h-5" />
+                        <ArrowLeftIcon className={mobileForwardArrowClass} />
                       </span>
                     </div>
 
@@ -1392,6 +1392,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                         {t('certificates')}
                       </Link>
                     </div>
+
                   </div>
                 )}
 
@@ -1481,7 +1482,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                         onClick={() => setMobilePage('serviceItems')}
                         className="bg-gray-200 p-3 rounded-lg cursor-pointer"
                       >
-                        <ArrowLeftIcon className="w-5 h-5" />
+                        <ArrowLeftIcon className={mobileForwardArrowClass} />
                       </span>
                     </div>
 
@@ -1493,7 +1494,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                         onClick={() => setMobilePage('activities')}
                         className="bg-gray-200 p-3 rounded-lg cursor-pointer"
                       >
-                        <ArrowLeftIcon className="w-5 h-5" />
+                        <ArrowLeftIcon className={mobileForwardArrowClass} />
                       </span>
                     </div>
 
@@ -1510,7 +1511,6 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                       () => setMobilePage('services'),
                     )}
 
-                    {/* Educational services */}
                     <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
                       <Link
                         href="/services/educational-services"
@@ -1520,7 +1520,6 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                       </Link>
                     </div>
 
-                    {/* Technical services */}
                     <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
                       <Link
                         href="/services/technical-services"
@@ -1530,7 +1529,6 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                       </Link>
                     </div>
 
-                    {/* Consulting services */}
                     <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
                       <Link
                         href="/services/consulting-services"
@@ -1626,50 +1624,35 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
 
                     {/* Company intro */}
                     <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
-                      <Link
-                        href="/about-us"
-                        onClick={closeAllMenus}
-                      >
+                      <Link href="/about-us" onClick={closeAllMenus}>
                         {t('companyIntro')}
                       </Link>
                     </div>
 
                     {/* Contact us */}
                     <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
-                      <Link
-                        href="/contact-us"
-                        onClick={closeAllMenus}
-                      >
+                      <Link href="/contact-us" onClick={closeAllMenus}>
                         {t('contactUs')}
                       </Link>
                     </div>
 
                     {/* FAQ */}
                     <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
-                      <Link
-                        href="/about-us/help"
-                        onClick={closeAllMenus}
-                      >
+                      <Link href="/about-us/help" onClick={closeAllMenus}>
                         {t('faq')}
                       </Link>
                     </div>
 
                     {/* Gallery */}
                     <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
-                      <Link
-                        href="/gallery"
-                        onClick={closeAllMenus}
-                      >
+                      <Link href="/gallery" onClick={closeAllMenus}>
                         {t('gallery')}
                       </Link>
                     </div>
 
                     {/* Department */}
                     <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
-                      <Link
-                        href="/department"
-                        onClick={closeAllMenus}
-                      >
+                      <Link href="/department" onClick={closeAllMenus}>
                         {t('department')}
                       </Link>
                     </div>
@@ -1690,8 +1673,8 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                     {/* Persian */}
                     <div
                       className="flex items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700 cursor-pointer"
-                      onClick={() => {
-                        handleChangeLang('fa')
+                      onClick={async () => {
+                        await handleChangeLang('fa')
                         closeAllMenus()
                       }}
                     >
@@ -1709,18 +1692,18 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                     {/* English */}
                     <div
                       className="flex items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700 cursor-pointer"
-                      onClick={() => {
-                        handleChangeLang('en')
+                      onClick={async () => {
+                        await handleChangeLang('en')
                         closeAllMenus()
                       }}
                     >
                       <Image
-  width={28}
-  height={20}
-  src="/images/Flag_of_the_United_States_(DoS_ECA_Color_Standard).svg.png"
-  alt="English"
-  className="ml-2"
-/>
+                        width={28}
+                        height={20}
+                        src="/images/Flag_of_the_United_States_(DoS_ECA_Color_Standard).svg.png"
+                        alt="English"
+                        className="ml-2"
+                      />
 
                       <p>{t('english') || 'English'}</p>
                     </div>
@@ -1735,7 +1718,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
 
             <ul
               className={`${
-                i18nextInstance?.dir?.() === 'rtl'
+                langCode === 'fa'
                   ? '2xl:text-base text-sm'
                   : 'ltr 2xl:text-sm text-xs'
               } hidden lg:flex justify-center items-center`}
@@ -1899,7 +1882,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                     </div>
                   </div>
 
-                  {/* Activities submenu */}
+                  {/* Industrial activities */}
                   <div className="group/sub relative py-2">
                     <span className="flex justify-between items-center text-sm cursor-pointer">
                       {t('industrialActivities')}
@@ -1992,15 +1975,15 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                   </a>
 
                   <Link
-                    className="block hover:bg-red-400 px-2 py-3 rounded-[10px] text-sm"
                     href="/gallery"
+                    className="block hover:bg-red-400 px-2 py-3 rounded-[10px] text-sm"
                   >
                     {t('gallery')}
                   </Link>
 
                   <Link
-                    className="block hover:bg-red-400 px-2 py-3 rounded-[10px] text-sm"
                     href="/department"
+                    className="block hover:bg-red-400 px-2 py-3 rounded-[10px] text-sm"
                   >
                     {t('department')}
                   </Link>
@@ -2153,5 +2136,9 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
 }
 
 export default Navbar
+
+
+
+
 
 
