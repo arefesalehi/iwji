@@ -6,7 +6,10 @@ import Image from 'next/image'
 import React from 'react'
 import galleryModel from '@/models/gallery'
 import Technicalservices from '@/components/templates/services/Technicalservices';
+import connectToDB from '@/configs/db';
 const page = async () => {
+        await connectToDB()
+    
     const gallery = await galleryModel.find({}).sort({ _id: -1 })
         .limit(6);
     return (
