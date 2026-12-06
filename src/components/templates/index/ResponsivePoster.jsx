@@ -2,7 +2,9 @@
 import React, { useEffect, useState } from 'react'
 
 const ResponsivePoster = ({ poster, className }) => {
-  const fallbackSrc = '/images/rob-lambert-9Q_pLLP_jmA-unsplash.jpg'
+  // const fallbackSrc = '/images/rob-lambert-9Q_pLLP_jmA-unsplash.jpg'
+  const fallbackSrc = 'images/how-to-weld-menu-2-1920x570px-240815v1.gif'
+
   const normalizeSrc = (src) => {
     if (!src || typeof src !== 'string') return ''
     return src.replace(/^https?:\/\/localhost:3000/i, '')
