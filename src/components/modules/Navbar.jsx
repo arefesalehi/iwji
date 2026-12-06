@@ -1154,9 +1154,10 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
     setIsMenuOpen(true)
   }
 
+  
   // استایل مشترک زیرمنوها
   const mobileSubmenuClass =
-    'top-5 right-3 z-50 fixed bg-white rounded-xl w-[280px] h-[750px] overflow-y-auto'
+    `top-5  ${mobileMenuPosition} z-50 fixed bg-white rounded-xl w-[280px] h-[750px] overflow-y-auto`
 
   // هدر مشترک زیرمنوها
   const renderMobileHeader = (title, onBack) => (
@@ -1226,7 +1227,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                 {/* Main menu */}
                 {mobilePage === 'main' && (
                   <div
-                    className="top-5 right-3 z-50 fixed bg-white opacity-100 rounded-xl w-[280px] h-[750px] overflow-y-auto scale-95 transition-all duration-300 ease-in-out delay-150 transform"
+                    className={`top-5  ${mobileMenuPosition} z-50 fixed bg-white opacity-100 rounded-xl w-[280px] h-[750px] overflow-y-auto scale-95 transition-all duration-300 ease-in-out delay-150 transform`}
                   >
 
                     {/* Home */}
@@ -1695,14 +1696,12 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                       }}
                     >
                       <Image
-                        width={28}
-                        height={20}
-                        src="/images/Flag_of_the_United_States_(DoS_ECA_Color_Standard).svg.png"
-                        alt="English"
-                        className="ml-2"
-                        width={28}
-                        height={20}
-                      />
+  width={28}
+  height={20}
+  src="/images/Flag_of_the_United_States_(DoS_ECA_Color_Standard).svg.png"
+  alt="English"
+  className="ml-2"
+/>
 
                       <p>{t('english') || 'English'}</p>
                     </div>
@@ -2135,4 +2134,5 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
 }
 
 export default Navbar
+
 
