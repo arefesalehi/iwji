@@ -3,6 +3,8 @@ import Pagination from '@/components/modules/p-admin/Pagination'
 import Image from 'next/image'
 import React, { useEffect, useState } from 'react'
 
+const fallbackSrc = '/images/how-to-weld-menu-fallback.webp'
+
 const PosterTable = ({ posters = [], onDelete }) => {
   const [currentPage, setCurrentPage] = useState(1)
   const [deletingId, setDeletingId] = useState(null)
@@ -32,6 +34,9 @@ const PosterTable = ({ posters = [], onDelete }) => {
         <table className="m-auto mb-10 w-[90%] text-gray-500 dark:text-gray-400 text-sm text-left rtl:text-right">
           <thead className="bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-400 text-xs uppercase">
             <tr>
+              <th scope="col" className="px-6 py-3">
+                Default image
+              </th>
               <th scope="col" className="px-6 py-3">
                 نام تصویر
               </th>
@@ -66,6 +71,16 @@ const PosterTable = ({ posters = [], onDelete }) => {
                     {poster.title}
                   </th>
                   <td className="px-6 py-4">
+                    <Image
+                      src={fallbackSrc}
+                      alt="Default poster"
+                      className="rounded-lg w-[150px] h-[100px] object-cover"
+                      width={300}
+                      height={100}
+                      unoptimized
+                    />
+                  </td>
+                  <td className="px-6 py-4">
                     {poster.posterImg_xl ? (
                       <Image
                         src={poster.posterImg_xl}
@@ -76,7 +91,7 @@ const PosterTable = ({ posters = [], onDelete }) => {
                       />
                     ) : (
                       <Image
-                        src="/images/Capture30.PNG"
+                        src={fallbackSrc}
                         alt="pic"
                         className="rounded-lg w-[150px] h-[100px]"
                         width={300}
@@ -95,7 +110,7 @@ const PosterTable = ({ posters = [], onDelete }) => {
                       />
                     ) : (
                       <Image
-                        src="/images/Capture30.PNG"
+                        src={fallbackSrc}
                         alt="pic"
                         className="rounded-lg w-[150px] h-[100px]"
                         width={300}
@@ -114,7 +129,7 @@ const PosterTable = ({ posters = [], onDelete }) => {
                       />
                     ) : (
                       <Image
-                        src="/images/Capture30.PNG"
+                        src={fallbackSrc}
                         alt="pic"
                         className="rounded-lg w-[150px] h-[100px]"
                         width={300}
@@ -133,7 +148,7 @@ const PosterTable = ({ posters = [], onDelete }) => {
                       />
                     ) : (
                       <Image
-                        src="/images/Capture30.PNG"
+                        src={fallbackSrc}
                         alt="pic"
                         className="rounded-lg w-[150px] h-[100px]"
                         width={300}
