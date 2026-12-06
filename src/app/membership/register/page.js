@@ -7,9 +7,6 @@ import React from 'react'
 const page = async () => {
 
   const user = await authUser()
-  const courseRegister = await courseRegisteration.findOne({userId:user._id})
-
-
   if (!user) {
 
     return (
@@ -18,6 +15,8 @@ const page = async () => {
       </>
     )
   }
+
+  const courseRegister = await courseRegisteration.findOne({ userId: user._id })
   
   return (
     <>
