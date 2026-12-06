@@ -1,12 +1,18 @@
 'use client'
 import Link from 'next/link'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 const fallbackImage = '/images/how-to-weld-menu-course-fallback.jpg'
 
 const CourseBox = ({ course }) => {
+  const [imageFailed, setImageFailed] = useState(false)
   const { t } = useTranslation('coursebox')
+
+  useEffect(() => {
+    setImageFailed(false)
+  }, [course?.img])
+
   if (!course) return null
 
   return (
@@ -16,15 +22,16 @@ const CourseBox = ({ course }) => {
           <div
             className="bg-center bg-cover rounded-t-lg w-full h-[220px] overflow-hidden"
             style={{ backgroundImage: `url(${fallbackImage})` }}
+            aria-hidden={!course.img || imageFailed}
           >
-          <img
-            className="rounded-t-lg w-full h-full object-cover"
-            src={course.img || fallbackImage}
-            alt={course.name || 'Course'}
-            onError={(event) => {
-              event.currentTarget.style.display = 'none'
-            }}
-          />
+            {course.img && !imageFailed && (
+              <img
+                className="rounded-t-lg w-full h-full object-cover"
+                src={course.img}
+                alt={course.name || ''}
+                onError={() => setImageFailed(true)}
+              />
+            )}
           </div>
         </a>
         <div className="p-5">
