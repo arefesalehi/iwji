@@ -41,7 +41,7 @@ const RecordeAccardion2 = ({ iweRegistration }) => {
           <div key={partName} className="bg-white shadow rounded-xl w-full">
             <div
               onClick={() => toggleGroup(partName)}
-              className="flex justify-between bg-gray-100 p-5 cursor-pointer"
+              className="flex justify-between items-center gap-3 bg-gray-100 p-3 sm:p-5 cursor-pointer"
             >
               <p className="flex items-center gap-2">
                 <MdOutlineKeyboardArrowDown /> {partName}
@@ -56,8 +56,8 @@ const RecordeAccardion2 = ({ iweRegistration }) => {
             {isOpen && (
               <div className="space-y-4 bg-red-800 p-5 border-gray-100 border-b-2 rounded-xl text-white text-sm">
                 {recordings.map((recording) => (
-                  <div className="flex justify-between" key={recording._id}>
-                    <span>{recording.title}</span>
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-2" key={recording._id}>
+                    <span className="break-words">{recording.title}</span>
 
                     <a
                       className="flex justify-center items-center gap-2"

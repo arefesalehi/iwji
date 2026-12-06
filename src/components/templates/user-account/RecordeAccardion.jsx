@@ -31,7 +31,7 @@ const RecordeAccardion = ({ registerCourse }) => {
         return (
           <div key={registration._id} className="space-y-4">
             {/* عنوان دوره بالای آکاردئون‌ها */}
-            <h2 className="mb-2 px-10 font-bold text-red-800">
+            <h2 className="mb-2 px-4 sm:px-10 font-bold text-red-800">
               {registration.courseId.name}
             </h2>
 

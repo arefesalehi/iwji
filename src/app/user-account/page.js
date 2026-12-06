@@ -30,7 +30,7 @@ const page = async () => {
     return (
         <>
             <UserPanelLayout>
-                <div className='mt-5 flex gap-3 px-10'>
+                <div className='mt-3 sm:mt-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 px-4 sm:px-6 lg:px-10'>
                     <PishkhanCards
                         shadowcolor={`rgba(255, 255, 0, 0.5) 0px 54px 55px, 
                         rgba(255, 255, 0, 0.3) 0px -12px 30px, 
@@ -74,7 +74,7 @@ const page = async () => {
                         />} />
                 </div>
 
-                <div className='px-10 mt-20'>
+                <div className='px-4 sm:px-6 lg:px-10 mt-8 md:mt-20'>
 
                     <h1 className='mb-3'>سلام {user.name} نیستید ؟ <span >(خارج شوید)</span></h1>
                     <p>از طریق پیشخوان حساب کاربری‌تان، می‌توانید <span className='text-red-800'>دوره های اخیرتان</span> را مشاهده،  <span className='text-red-800'>صورتحساب‌تان</span> را مدیریت و <span className='text-red-800'>جزییات حساب کاربری و کلمه عبور</span> خود را ویرایش کنید.

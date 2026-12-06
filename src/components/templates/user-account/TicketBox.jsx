@@ -15,12 +15,12 @@ const TicketBox = ({ tickets }) => {
         return (
           <div
             key={ticket._id}
-            className="flex flex-col justify-between mx-10 mb-5 border-2 border-gray-200 rounded-[10px] h-[120px] text-sm"
+            className="flex flex-col justify-between mx-4 sm:mx-6 lg:mx-10 mb-4 p-3 sm:p-4 border-2 border-gray-200 rounded-[10px] min-h-[120px] text-sm gap-3"
           >
             <div className="flex justify-between">
-              <p className="flex items-center mr-5 pt-2">
+              <p className="flex items-center min-w-0 mr-2 sm:mr-5 pt-1">
                 <FaCircle className="w-[10px] h-[10px]" />{' '}
-                <span className="mr-2">{ticket.title}</span>
+                <span className="mr-2 break-words">{ticket.title}</span>
               </p>
 
               <Link
@@ -32,7 +32,7 @@ const TicketBox = ({ tickets }) => {
               </Link>
             </div>
 
-            <div className="flex">
+            <div className="flex flex-wrap gap-y-2">
               <TicketBoxDetail
                 icon={<HiMiniDocumentText />}
                 title="شماره تیکت"

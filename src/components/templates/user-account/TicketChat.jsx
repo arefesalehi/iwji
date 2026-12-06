@@ -6,17 +6,17 @@ import Link from 'next/link'
 const TicketChat = ({ tickets }) => {
   return (
     <>
-      <div className="flex justify-between items-center border-gray-200 border-b-2">
+      <div className="flex flex-wrap justify-between items-center gap-2 border-gray-200 border-b-2">
         <TitleComponent title="نمایش چت ها" />
         <Link
           href="/user-account/tickets"
-          className="bg-gray-200 ml-10 p-2 rounded-[10px] text-black text-sm"
+          className="bg-gray-200 mx-4 sm:mx-6 mb-4 p-2 rounded-[10px] text-black text-sm"
         >
           بازگشت
         </Link>
       </div>
 
-      <div className="px-10">
+      <div className="px-4 sm:px-6 lg:px-10">
         {tickets
           .filter((t) => !t.isAnswer) // فقط سوال‌ها
           .map((ticket) => {
@@ -29,8 +29,8 @@ const TicketChat = ({ tickets }) => {
             return (
               <div key={ticket._id} className="mb-8">
                 {/* سوال */}
-                <div className="flex mt-10 w-full question">
-                  <div className="bg-gray-100 border border-gray-200 rounded-[10px] w-2/3 min-h-[80px]">
+                <div className="flex mt-6 sm:mt-10 w-full question">
+                  <div className="bg-gray-100 border border-gray-200 rounded-[10px] w-full sm:w-2/3 min-h-[80px]">
                     <p className="p-2 text-sm">{ticket.body}</p>
                   </div>
                   <div className="w-1/3"></div>
@@ -45,8 +45,8 @@ const TicketChat = ({ tickets }) => {
                   replies.map((reply) => (
                     <div key={reply._id}>
                       <div className="flex mt-4 w-full answer">
-                        <div className="w-1/3"></div>
-                        <div className="bg-gray-600 p-2 border border-gray-700 rounded-[10px] w-2/3">
+                        <div className="hidden sm:block sm:w-1/3"></div>
+                        <div className="bg-gray-600 p-2 border border-gray-700 rounded-[10px] w-full sm:w-2/3">
                           <p className="text-white text-sm">{reply.body}</p>
                         </div>
                       </div>

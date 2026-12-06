@@ -3,8 +3,8 @@ import Link from 'next/link'
 const MembershipBox = () => {
   return (
     <>
-      <div className="flex justify-center items-center">
-        <div className="bg-white dark:bg-gray-800 shadow-sm mt-20 border border-gray-200 dark:border-gray-700 rounded-lg max-w-sm">
+      <div className="flex justify-center items-center px-4 sm:px-6 py-6 sm:py-10">
+        <div className="bg-white dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700 rounded-lg w-full max-w-sm">
           <a href="#">
             <img
               className="rounded-t-lg w-full h-[200px]"
@@ -21,7 +21,7 @@ const MembershipBox = () => {
             <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
               عضویت IIW
             </p>
-            <div className="flex justify-between">
+            <div className="flex flex-col sm:flex-row gap-2 sm:justify-between">
               <Link
                 // href={`/courses/${href}/${shortName}`}
                 href=""

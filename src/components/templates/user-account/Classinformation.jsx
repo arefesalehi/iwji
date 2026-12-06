@@ -4,9 +4,9 @@ import React from 'react'
 const Classinformation = () => {
   return (
     <>
-      <div className="p-2 border-gray-300 border-b-2 rounded-xl">
-        <div className="pt-10 text-sm">
-          <h1 className="mb-10 font-bold text-red-800 text-base text-center">
+      <div className="p-3 sm:p-5 border-gray-300 border-b-2 rounded-xl min-w-0 break-words">
+        <div className="pt-5 sm:pt-10 text-sm">
+          <h1 className="mb-6 sm:mb-10 font-bold text-red-800 text-base text-center">
             به سامانه مدیریت کلاس‌های خود خوش آمدید
           </h1>
           <p>

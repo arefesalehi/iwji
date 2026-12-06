@@ -5,7 +5,7 @@ const CourseBox = ({ name, description, href, shortName }) => {
   return (
     <>
       <div className="flex justify-center items-center">
-        <div className="bg-white dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700 rounded-lg max-w-xs">
+        <div className="bg-white dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700 rounded-lg w-full min-w-0 h-full">
           <a href="#">
             <img
               className="rounded-t-lg w-full max-h-[300px]"
@@ -22,7 +22,7 @@ const CourseBox = ({ name, description, href, shortName }) => {
             <p className="mb-5 font-normal text-gray-700 dark:text-gray-400 text-sm">
               {description}
             </p>
-            <div className="flex justify-between">
+              <div className="flex flex-col sm:flex-row gap-2 sm:justify-between">
               <Link
                 href={`/courses/${href}/${shortName}`}
                 className="inline-flex items-center bg-red-800 hover:bg-red-900 dark:bg-blue-600 dark:hover:bg-blue-700 px-3 py-2 rounded-lg focus:outline-none focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 font-medium text-white text-sm text-center"

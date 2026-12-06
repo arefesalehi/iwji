@@ -121,7 +121,7 @@ const TransActionForm = ({ userId }) => {
   }
 
   return (
-    <div className="bg-white mt-8 p-6 px-8 rounded-lg w-full">
+    <div className="bg-white mt-6 p-4 sm:p-6 rounded-lg w-full min-w-0">
       <h1 className="mt-10 mb-10 font-bold text-red-800 text-lg">
         آپلود رسیدهای پرداختی
       </h1>

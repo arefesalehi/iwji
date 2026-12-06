@@ -10,7 +10,7 @@ const PishkhanCards = ({ title, color, count, icon, shadowcolor }) => {
         style={{ boxShadow: shadowValue }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className={`flex ${color} hover:scale-95 transition-transform duration-800 hover:translate-y-2 flex-col text-white justify-evenly   mt-5 px-5 rounded-[20px] w-[220px] h-[150px]`}
+        className={`flex ${color} hover:scale-[0.98] transition-transform duration-300 flex-col text-white justify-evenly mt-0 px-4 sm:px-5 rounded-[20px] w-full min-w-0 h-[130px] sm:h-[150px]`}
       >
         <div className="flex justify-between">
           <div>{count} </div>

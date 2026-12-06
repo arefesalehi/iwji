@@ -7,7 +7,7 @@ const WebinarBox = ({ webinar }) => {
 
   return (
     <div className="flex justify-center items-center">
-      <div className="bg-white dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700 rounded-lg w-[300px] max-w-sm">
+      <div className="bg-white dark:bg-gray-800 shadow-sm border border-gray-200 dark:border-gray-700 rounded-lg w-full min-w-0 h-full">
         <a href="#">
           <img
             className="rounded-t-lg w-full h-[220px]"

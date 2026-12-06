@@ -10,9 +10,9 @@ const page = async() => {
     return (
         <>
             <UserPanelLayout>
-                <div className='flex justify-between items-center '>
+                <div className='flex flex-wrap justify-between items-center gap-2'>
                     <TitleComponent title='ثبت تیکت جدید' />
-                    <Link href='/user-account/tickets' className='ml-10 text-sm bg-gray-200  p-2 text-black rounded-[10px]' > بازگشت</Link>
+                    <Link href='/user-account/tickets' className='mx-4 sm:mx-6 lg:mx-10 mb-4 text-sm bg-gray-200  p-2 text-black rounded-[10px]' > بازگشت</Link>
                 </div>
 
                 <CreateTicket departments={JSON.parse(JSON.stringify(departments))}/>

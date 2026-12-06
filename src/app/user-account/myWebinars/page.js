@@ -14,7 +14,7 @@ const page = async () => {
 
       <UserPanelLayout>
         <TitleComponent title='وبینارهای من' />
-        <div className='flex px-10 gap-5 flex-wrap'>
+        <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 px-4 sm:px-6 lg:px-10 gap-4 sm:gap-5'>
           {
             webinarRegisteration.map((webinar) => {
               return (

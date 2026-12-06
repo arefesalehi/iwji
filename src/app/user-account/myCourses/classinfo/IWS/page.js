@@ -31,7 +31,7 @@ const page = async () => {
 
   return (
     <UserPanelLayout>
-      <div className="bg-white m-auto rounded-lg w-[90%]">
+      <div className="bg-white m-auto px-2 sm:px-4 rounded-lg w-full min-w-0">
         <ClassInfo2 scores={JSON.parse(JSON.stringify(scores))} iweRegistration={JSON.parse(JSON.stringify(iweRegistration))} />
       </div>
     </UserPanelLayout>

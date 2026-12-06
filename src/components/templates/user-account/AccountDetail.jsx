@@ -8,9 +8,9 @@ const AccountDetail = ({ user }) => {
   const [password, setPassword] = useState(user?.password)
   return (
     <>
-      <div className="px-10 text-gray-600 text-xs">
-        <div className="flex w-full">
-          <div className="m-2 w-1/2">
+      <div className="px-4 sm:px-6 lg:px-10 text-gray-600 text-xs sm:text-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4 w-full">
+          <div className="my-2 min-w-0">
             <div className="mb-5">
               <label>
                 <strong className="mt-2">نام :</strong>
@@ -23,7 +23,7 @@ const AccountDetail = ({ user }) => {
               />
             </div>
           </div>
-          <div className="m-2 w-1/2">
+          <div className="my-2 min-w-0">
             <div className="mb-3">
               <label>
                 <strong className="mt-2 mb-2">ایمیل :</strong>
@@ -43,10 +43,10 @@ const AccountDetail = ({ user }) => {
             <strong className="mt-2 mr-2 mb-2"> تلفن :</strong>
           </label>
           <input
-            value={[phone]}
+            value={phone || ''}
             onChange={(e) => setPhone(e.target.value)}
             type="text"
-            className="m-2 pr-3 border border-gray-300 rounded-[5px] outline-none w-full h-[45px]"
+            className="mt-2 px-3 border border-gray-300 rounded-[5px] outline-none w-full h-[45px]"
           />
           <p className="p-3">
             به این ترتیب نام شما در بخش حساب کاربری و نقد و بررسی ها نمایش داده
@@ -95,7 +95,7 @@ const AccountDetail = ({ user }) => {
 
           <button
             type="submit"
-            className="bg-[#02693a] mt-10 px-10 rounded-[5px] h-[50px] text-white"
+            className="bg-[#02693a] mt-6 sm:mt-10 px-6 sm:px-10 rounded-[5px] h-[50px] text-white w-full sm:w-auto"
           >
             ذخیره تغییرات
           </button>

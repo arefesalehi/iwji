@@ -3,7 +3,7 @@ import React from 'react'
 const TransactionTable = () => {
   return (
     <>
-      <div className="relative shadow-md mx-10 sm:rounded-lg overflow-x-auto">
+      <div className="relative shadow-md mx-4 sm:mx-6 lg:mx-10 sm:rounded-lg overflow-x-auto">
         <table className="w-full text-gray-500 dark:text-gray-400 text-sm text-left rtl:text-right">
           <thead className="bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-400 text-xs uppercase">
             <tr>

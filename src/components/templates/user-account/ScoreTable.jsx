@@ -94,7 +94,7 @@ const ScoreTable = ({ scores }) => {
   return (
     <>
       <div className="bg-white m-auto pb-20 rounded-lg w-[100%]">
-        <div className="m-auto pb-20 w-[90%]">
+        <div className="m-auto px-3 sm:px-5 pb-10 sm:pb-20 w-full min-w-0">
           {/* <h3 className="mb-2 font-bold text-gray-800 text-lg"> نمرات</h3> */}
 
           {processedRecords.length === 0 ? (
