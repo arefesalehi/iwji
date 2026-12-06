@@ -63,7 +63,8 @@
 import ConnectToDB from '@/configs/db'
 import posterModel from '@/models/poster'
 import { authUser } from '@/utils/serverHelpers'
-import { put } from '@vercel/blob'
+import { del, put } from '@vercel/blob'
+import mongoose from 'mongoose'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'application/pdf']
 const ALLOWED_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.gif', '.pdf']
@@ -154,6 +155,59 @@ export async function GET() {
     return Response.json(poster)
   } catch (err) {
     console.error('Poster GET error:', err)
+    return Response.json({ message: err.message }, { status: 500 })
+  }
+}
+
+export async function DELETE(req) {
+  try {
+    await ConnectToDB()
+
+    const user = await authUser()
+    if (!user) {
+      return Response.json({ message: 'وارد نشده‌اید' }, { status: 401 })
+    }
+    if (user.role !== 'ADMIN') {
+      return Response.json({ message: 'دسترسی ندارید' }, { status: 403 })
+    }
+
+    const id = new URL(req.url).searchParams.get('id')
+    if (!mongoose.Types.ObjectId.isValid(id || '')) {
+      return Response.json({ message: 'شناسه پوستر معتبر نیست' }, { status: 400 })
+    }
+
+    const poster = await posterModel.findById(id)
+    if (!poster) {
+      return Response.json({ message: 'پوستر پیدا نشد' }, { status: 404 })
+    }
+
+    const blobUrls = [
+      poster.posterImg_xl,
+      poster.posterImg_lg,
+      poster.posterImg_md,
+      poster.posterImg_sm,
+    ].filter((value) => {
+      if (typeof value !== 'string') return false
+      try {
+        return new URL(value).hostname.endsWith('.public.blob.vercel-storage.com')
+      } catch {
+        return false
+      }
+    })
+
+    await posterModel.findByIdAndDelete(id)
+
+    if (blobUrls.length) {
+      try {
+        await del(blobUrls)
+      } catch (error) {
+        console.error('Poster blob cleanup error:', error)
+      }
+    }
+
+    return Response.json({ message: 'پوستر حذف شد', id })
+  } catch (err) {
+    console.error('Poster DELETE error:', err)
     return Response.json({ message: err.message }, { status: 500 })
   }
 }

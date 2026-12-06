@@ -1,14 +1,31 @@
 'use client'
 import Pagination from '@/components/modules/p-admin/Pagination'
 import Image from 'next/image'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
-const PosterTable = ({ posters }) => {
+const PosterTable = ({ posters = [], onDelete }) => {
   const [currentPage, setCurrentPage] = useState(1)
+  const [deletingId, setDeletingId] = useState(null)
+  const safePosters = Array.isArray(posters) ? posters : []
   const teamsPerPage = 5
   const indexOfLastArticle = currentPage * teamsPerPage
   const indexOfFirstArticle = indexOfLastArticle - teamsPerPage
-  const currentPoster = posters.slice(indexOfFirstArticle, indexOfLastArticle)
+  const currentPoster = safePosters.slice(indexOfFirstArticle, indexOfLastArticle)
+  const totalPages = Math.max(1, Math.ceil(safePosters.length / teamsPerPage))
+
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages)
+  }, [currentPage, totalPages])
+
+  const handleDelete = async (id) => {
+    if (!onDelete || deletingId) return
+    setDeletingId(id)
+    try {
+      await onDelete(id)
+    } finally {
+      setDeletingId(null)
+    }
+  }
   return (
     <>
       <div className="relative shadow-md sm:rounded-lg overflow-x-auto">
@@ -125,13 +142,15 @@ const PosterTable = ({ posters }) => {
                     )}
                   </td>
 
-                  <td className="flex px-6 py-16 text-right">
-                    <a
-                      href="#"
+                  <td className="px-6 py-4 text-right">
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(poster._id)}
+                      disabled={deletingId === poster._id}
                       className="bg-red-100 hover:bg-red-200 px-3 py-1 rounded text-red-700 text-sm"
                     >
                       حذف
-                    </a>
+                    </button>
                   </td>
                 </tr>
               )
@@ -140,7 +159,7 @@ const PosterTable = ({ posters }) => {
         </table>
         <Pagination
           currentPage={currentPage}
-          totalItems={posters.length}
+          totalItems={safePosters.length}
           itemsPerPage={5}
           onPageChange={setCurrentPage}
           label="پوستر "

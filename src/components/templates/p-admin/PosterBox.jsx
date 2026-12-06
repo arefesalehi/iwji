@@ -28,6 +28,39 @@ const PosterBox = ({ posters }) => {
     setAll(data)
   }
 
+  const deletePoster = async (id) => {
+    const confirmed = await swal({
+      title: 'این پوستر حذف شود؟',
+      icon: 'warning',
+      buttons: ['انصراف', 'حذف'],
+      dangerMode: true,
+    })
+    if (!confirmed) return false
+
+    try {
+      const res = await fetch(`/api/poster?id=${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        await swal({
+          title: data.message || 'حذف پوستر انجام نشد',
+          icon: 'error',
+          buttons: 'باشه',
+        })
+        return false
+      }
+
+      setAll((current) => current.filter((poster) => poster._id !== id))
+      await swal({ title: 'پوستر حذف شد', icon: 'success', buttons: 'باشه' })
+      return true
+    } catch (error) {
+      console.error('Poster delete error:', error)
+      await swal({ title: 'ارتباط با سرور برقرار نشد', icon: 'error' })
+      return false
+    }
+  }
+
   const clickHandler = async (e) => {
     e.preventDefault()
 
@@ -148,7 +181,7 @@ const PosterBox = ({ posters }) => {
           </button>
         </form>
 
-        <PosterTable posters={all} />
+        <PosterTable posters={all} onDelete={deletePoster} />
       </div>
     </>
   )
