@@ -18,12 +18,12 @@ const SideGallery = ({ membership, gallery }) => {
           </p>
         </div>
 
-        <div class="gap-4 grid grid-cols-2 md:grid-cols-3 mt-5">
+        <div className="gap-4 grid grid-cols-2 md:grid-cols-3 mt-5">
           {gallery.map((img) => {
             return (
-              <div className="px-2">
+              <div  key={img._id} className="px-2">
                 <img
-                  class="rounded-lg max-w-full h-[60px] lg:h-[100px]"
+                  className="rounded-lg max-w-full h-[60px] lg:h-[100px]"
                   src={img.membershipImg || img.src}
                   alt=""
                 />

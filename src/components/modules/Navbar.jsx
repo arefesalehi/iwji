@@ -175,7 +175,7 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
             </div>
 
             {/* Mobile menu */}
-            {isMenuOpen && (
+            {/* {isMenuOpen && (
               <>
                 <div className="z-40 fixed inset-0 bg-black/20 backdrop-blur-sm" />
                 <div
@@ -244,7 +244,437 @@ const Navbar = ({ isLogin, initialLocale = 'fa' }) => {
                   </div>
                 </div>
               </>
-            )}
+            )} */}
+
+            
+{/* Mobile menu */}
+{isMenuOpen && (
+  <>
+    <div
+      className="z-40 fixed inset-0 bg-black/20 backdrop-blur-sm"
+      onClick={closeAllMenus}
+    />
+
+    <div
+      ref={menuRef}
+      className="top-5 right-3 z-50 fixed bg-white opacity-100 rounded-xl w-[280px] h-[750px] overflow-y-auto scale-95 transition-all duration-300 ease-in-out delay-150 transform"
+    >
+      <div className="mx-10 py-5 border-gray-200 border-b-2 text-gray-700">
+        <Link href="/" onClick={closeAllMenus}>
+          {t('home')}
+        </Link>
+      </div>
+
+      {/* Courses */}
+      <div className="flex justify-between items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+        <p>{t('courses')}</p>
+        <span
+          onClick={() => setIsCourseOpen(true)}
+          className="bg-gray-200 p-3 rounded-lg cursor-pointer"
+        >
+          <ArrowLeftIcon className="w-5 h-5" />
+        </span>
+      </div>
+
+      {/* Webinars */}
+      <div className="flex justify-between items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+        <p>{t('webinars')}</p>
+        <span
+          onClick={() => setIsWebinarOpen(true)}
+          className="bg-gray-200 p-3 rounded-lg cursor-pointer"
+        >
+          <ArrowLeftIcon className="w-5 h-5" />
+        </span>
+      </div>
+
+      {/* Articles */}
+      <div className="mx-10 py-5 border-gray-200 border-b-2 text-gray-700">
+        <Link href="/articles" onClick={closeAllMenus}>
+          {t('articles')}
+        </Link>
+      </div>
+
+      {/* Services */}
+      <div className="flex justify-between items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+        <p>{t('servicesProjects')}</p>
+        <span
+          onClick={() => setIsServiceOpen(true)}
+          className="bg-gray-200 p-3 rounded-lg cursor-pointer"
+        >
+          <ArrowLeftIcon className="w-5 h-5" />
+        </span>
+      </div>
+
+      {/* Membership */}
+      <div className="flex justify-between items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+        <p>{t('membership')}</p>
+        <span
+          onClick={() => setIsMembershipOpen(true)}
+          className="bg-gray-200 p-3 rounded-lg cursor-pointer"
+        >
+          <ArrowLeftIcon className="w-5 h-5" />
+        </span>
+      </div>
+
+      {/* About Us */}
+      <div className="flex justify-between items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+        <p>{t('aboutUs')}</p>
+        <span
+          onClick={() => setIsAboutUsOpen(true)}
+          className="bg-gray-200 p-3 rounded-lg cursor-pointer"
+        >
+          <ArrowLeftIcon className="w-5 h-5" />
+        </span>
+      </div>
+
+      {/* Language */}
+      <div className="flex justify-between items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+        <p>{t('language') || 'زبان'}</p>
+        <span
+          onClick={() => setIsLngOpen(true)}
+          className="bg-gray-200 p-3 rounded-lg cursor-pointer"
+        >
+          <ArrowLeftIcon className="w-5 h-5" />
+        </span>
+      </div>
+    </div>
+
+    {/* Courses submenu */}
+    {iscourseOpen && (
+      <div className="top-5 right-3 z-50 fixed bg-white rounded-xl w-[280px] h-[750px] overflow-y-auto">
+        <div className="flex items-center mx-10 py-5 border-gray-200 border-b-2 text-gray-700">
+          <span
+            onClick={() => setIsCourseOpen(false)}
+            className="ml-3 cursor-pointer"
+          >
+            <ArrowLeftIcon className="w-5 h-5 rotate-180" />
+          </span>
+          {t('courses')}
+        </div>
+
+        <div className="flex justify-between items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <p>{t('internationalCourses')}</p>
+          <span
+            onClick={() => setIsInsideCourseOpen(true)}
+            className="bg-gray-200 p-3 rounded-lg cursor-pointer"
+          >
+            <ArrowLeftIcon className="w-5 h-5" />
+          </span>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/courses/local-courses" onClick={closeAllMenus}>
+            {t('localCourses')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/courses/registerCourse" onClick={closeAllMenus}>
+            {t('registerCourse')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/catalouge" onClick={closeAllMenus}>
+            {t('catalogue')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/certificates" onClick={closeAllMenus}>
+            {t('certificates')}
+          </Link>
+        </div>
+      </div>
+    )}
+
+    {/* International courses submenu */}
+    {isInsidecourseOpen && (
+      <div className="top-5 right-3 z-50 fixed bg-white rounded-xl w-[280px] h-[750px] overflow-y-auto">
+        <div className="flex items-center mx-10 py-5 border-gray-200 border-b-2 text-gray-700">
+          <span
+            onClick={() => setIsInsideCourseOpen(false)}
+            className="ml-3 cursor-pointer"
+          >
+            <ArrowLeftIcon className="w-5 h-5 rotate-180" />
+          </span>
+          {t('internationalCourses')}
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/courses/international-courses/IWE" onClick={closeAllMenus}>
+            {t('IWE')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/courses/international-courses/IWS" onClick={closeAllMenus}>
+            {t('IWS')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/courses/international-courses/IWT" onClick={closeAllMenus}>
+            {t('IWT')}
+          </Link>
+        </div>
+      </div>
+    )}
+
+    {/* Webinars submenu */}
+    {isWebinarOpen && (
+      <div className="top-5 right-3 z-50 fixed bg-white rounded-xl w-[280px] h-[750px] overflow-y-auto">
+        <div className="flex items-center mx-10 py-5 border-gray-200 border-b-2 text-gray-700">
+          <span
+            onClick={() => setIsWebinarOpen(false)}
+            className="ml-3 cursor-pointer"
+          >
+            <ArrowLeftIcon className="w-5 h-5 rotate-180" />
+          </span>
+          {t('webinars')}
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/webinars/webinar-signin" onClick={closeAllMenus}>
+            {t('webinarRegister')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <a href="#" onClick={closeAllMenus}>
+            {t('webinarArchive')}
+          </a>
+        </div>
+      </div>
+    )}
+
+    {/* Services submenu */}
+    {isServiceOpen && (
+      <div className="top-5 right-3 z-50 fixed bg-white rounded-xl w-[280px] h-[750px] overflow-y-auto">
+        <div className="flex items-center mx-10 py-5 border-gray-200 border-b-2 text-gray-700">
+          <span
+            onClick={() => setIsServiceOpen(false)}
+            className="ml-3 cursor-pointer"
+          >
+            <ArrowLeftIcon className="w-5 h-5 rotate-180" />
+          </span>
+          {t('servicesProjects')}
+        </div>
+
+        <div className="flex justify-between items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <p>{t('services')}</p>
+          <span
+            onClick={() => setIsInsideServiceOpen(true)}
+            className="bg-gray-200 p-3 rounded-lg cursor-pointer"
+          >
+            <ArrowLeftIcon className="w-5 h-5" />
+          </span>
+        </div>
+
+        <div className="flex justify-between items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <p>{t('industrialActivities')}</p>
+          <span
+            onClick={() => setIsInsideActivityOpen(true)}
+            className="bg-gray-200 p-3 rounded-lg cursor-pointer"
+          >
+            <ArrowLeftIcon className="w-5 h-5" />
+          </span>
+        </div>
+      </div>
+    )}
+
+    {/* Educational and technical services */}
+    {isInsideServiceOpen && (
+      <div className="top-5 right-3 z-50 fixed bg-white rounded-xl w-[280px] h-[750px] overflow-y-auto">
+        <div className="flex items-center mx-10 py-5 border-gray-200 border-b-2 text-gray-700">
+          <span
+            onClick={() => setIsInsideServiceOpen(false)}
+            className="ml-3 cursor-pointer"
+          >
+            <ArrowLeftIcon className="w-5 h-5 rotate-180" />
+          </span>
+          {t('services')}
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/services/educational-services" onClick={closeAllMenus}>
+            {t('educationalServices')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/services/technical-services" onClick={closeAllMenus}>
+            {t('technicalServices')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/services/consulting-services" onClick={closeAllMenus}>
+            {t('consultingServices')}
+          </Link>
+        </div>
+      </div>
+    )}
+
+    {/* Industrial activities */}
+    {isInsideActivityServiceOpen && (
+      <div className="top-5 right-3 z-50 fixed bg-white rounded-xl w-[280px] h-[750px] overflow-y-auto">
+        <div className="flex items-center mx-10 py-5 border-gray-200 border-b-2 text-gray-700">
+          <span
+            onClick={() => setIsInsideActivityOpen(false)}
+            className="ml-3 cursor-pointer"
+          >
+            <ArrowLeftIcon className="w-5 h-5 rotate-180" />
+          </span>
+          {t('industrialActivities')}
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/activities/energy" onClick={closeAllMenus}>
+            {t('energyIndustry')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/activities/automotive" onClick={closeAllMenus}>
+            {t('automotiveIndustry')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/activities/rail" onClick={closeAllMenus}>
+            {t('railVehicles')}
+          </Link>
+        </div>
+      </div>
+    )}
+
+    {/* Membership submenu */}
+    {isMembershipOpen && (
+      <div className="top-5 right-3 z-50 fixed bg-white rounded-xl w-[280px] h-[750px] overflow-y-auto">
+        <div className="flex items-center mx-10 py-5 border-gray-200 border-b-2 text-gray-700">
+          <span
+            onClick={() => setIsMembershipOpen(false)}
+            className="ml-3 cursor-pointer"
+          >
+            <ArrowLeftIcon className="w-5 h-5 rotate-180" />
+          </span>
+          {t('membership')}
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/membership/register" onClick={closeAllMenus}>
+            {t('register')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/membership" onClick={closeAllMenus}>
+            {t('membershipBenefits')}
+          </Link>
+        </div>
+      </div>
+    )}
+
+    {/* About Us submenu */}
+    {isAboutUsOpen && (
+      <div className="top-5 right-3 z-50 fixed bg-white rounded-xl w-[280px] h-[750px] overflow-y-auto">
+        <div className="flex items-center mx-10 py-5 border-gray-200 border-b-2 text-gray-700">
+          <span
+            onClick={() => setIsAboutUsOpen(false)}
+            className="ml-3 cursor-pointer"
+          >
+            <ArrowLeftIcon className="w-5 h-5 rotate-180" />
+          </span>
+          {t('aboutUs')}
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/about-us" onClick={closeAllMenus}>
+            {t('companyIntro')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/contact-us" onClick={closeAllMenus}>
+            {t('contactUs')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/about-us/help" onClick={closeAllMenus}>
+            {t('faq')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/gallery" onClick={closeAllMenus}>
+            {t('gallery')}
+          </Link>
+        </div>
+
+        <div className="mx-10 py-3 border-gray-200 border-b-2 text-gray-700">
+          <Link href="/department" onClick={closeAllMenus}>
+            {t('department')}
+          </Link>
+        </div>
+      </div>
+    )}
+
+    {/* Language submenu */}
+    {isLngOpen && (
+      <div className="top-5 right-3 z-50 fixed bg-white rounded-xl w-[280px] h-[750px] overflow-y-auto">
+        <div className="flex items-center mx-10 py-5 border-gray-200 border-b-2 text-gray-700">
+          <span
+            onClick={() => setIsLngOpen(false)}
+            className="ml-3 cursor-pointer"
+          >
+            <ArrowLeftIcon className="w-5 h-5 rotate-180" />
+          </span>
+          {t('language') || 'زبان'}
+        </div>
+
+        <div
+          className="flex items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700 cursor-pointer"
+          onClick={() => {
+            handleChangeLang('fa')
+            closeAllMenus()
+          }}
+        >
+          <Image
+            width={28}
+            height={20}
+            src="/images/images.png"
+            alt="فارسی"
+            className="ml-2"
+          />
+          {t('persian') || 'فارسی'}
+        </div>
+
+        <div
+          className="flex items-center mx-10 py-3 border-gray-200 border-b-2 text-gray-700 cursor-pointer"
+          onClick={() => {
+            handleChangeLang('en')
+            closeAllMenus()
+          }}
+        >
+          <Image
+            width={28}
+            height={20}
+            src="/images/Flag_of_the_United_States_(DoS_ECA_Color_Standard).svg.png"
+            alt="English"
+            className="ml-2"
+          />
+          {t('english') || 'English'}
+        </div>
+      </div>
+    )}
+  </>
+)}
+
+
+
+            
 
             {/* Desktop menu */}
             <ul

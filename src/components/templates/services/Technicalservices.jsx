@@ -7,12 +7,12 @@ import Image from 'next/image'
 import { useTranslation } from 'react-i18next'
 
 const Technicalservices = ({ gallery }) => {
-  const { t } = useTranslation('technicalservice')
+  const { t, i18n } = useTranslation('technicalservice')
   return (
     <>
       <div className="flex h-auto container">
         <div className="hidden md:block justify-center items-center md:basis-2/5">
-          <SideComponent title={t('ourservice')} />
+          <SideComponent title={i18n.language==='fa' ? 'خدمات ما' : 'Our Service'} />
           <Sidepromote />
           <SideGallery gallery={JSON.parse(JSON.stringify(gallery))} />
         </div>
@@ -41,7 +41,7 @@ const Technicalservices = ({ gallery }) => {
               </p>
             </li>
             <li>
-              <p className="pt-5 leading-[30px]">
+              <span className="pt-5 leading-[30px]">
                 {t('desc1')}
 
                 <ul>
@@ -54,7 +54,7 @@ const Technicalservices = ({ gallery }) => {
                   <li> {t('ex7')}</li>
                   <li>{t('ex8')}</li>
                 </ul>
-              </p>
+              </span>
             </li>
             <li>
               <p className="pt-5 font-bold text-red-800 leading-[30px]">
@@ -63,7 +63,7 @@ const Technicalservices = ({ gallery }) => {
             </li>
 
             <li>
-              <p className="pt-5 leading-[30px]">
+              <span className="pt-5 leading-[30px]">
                 {t('desc2')}
                 <ul>
                   <li>{t('fx1')}</li>
@@ -71,7 +71,7 @@ const Technicalservices = ({ gallery }) => {
                   <li>{t('fx3')}</li>
                   <li>{t('fx4')}</li>
                 </ul>
-              </p>
+              </span>
             </li>
 
             <li>
@@ -81,7 +81,7 @@ const Technicalservices = ({ gallery }) => {
             </li>
 
             <li>
-              <p className="pt-5 leading-[30px]">
+              <span className="pt-5 leading-[30px]">
                 {t('desc3')}
                 <ul>
                   <li>{t('gx1')}</li>
@@ -92,7 +92,7 @@ const Technicalservices = ({ gallery }) => {
                   <li> {t('gx6')}</li>
                   <li> {t('gx7')}</li>
                 </ul>
-              </p>
+              </span>
             </li>
 
             <li>
@@ -102,14 +102,14 @@ const Technicalservices = ({ gallery }) => {
             </li>
 
             <li>
-              <p className="pt-5 leading-[30px]">
+              <span className="pt-5 leading-[30px]">
                 {t('desc4')}
                 <ul>
                   <li>{t('hx1')}</li>
                   <li>{t('hx2')}</li>
                   <li>{t('hx3')}</li>
                 </ul>
-              </p>
+              </span>
             </li>
           </ul>
 
@@ -118,7 +118,7 @@ const Technicalservices = ({ gallery }) => {
               <p className="font-bold text-red-800 leading-[30px]">
                 {t('conclusionTitle')}
               </p>
-              <p className="pt-5 pl-5 text-justify leading-[30px]">
+              <p className={`pt-5 ${i18n.language === 'fa' ? 'pl-5': 'pr-5'} text-justify leading-[30px]`}>
                 {t('conclusionDesc')}
               </p>
             </div>
@@ -135,10 +135,10 @@ const Technicalservices = ({ gallery }) => {
             </div>
           </div>
 
-          <p className="mb-20 pt-5 leading-[30px]">
+          <span className="mb-20 pt-5 leading-[30px]">
             {t('contact')}
             <p>📧{t('email')}</p>
-          </p>
+          </span>
         </div>
       </div>
     </>

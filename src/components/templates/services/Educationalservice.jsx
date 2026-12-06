@@ -8,7 +8,7 @@ import Sidepromote from '@/components/modules/Sidepromote'
 import Image from 'next/image'
 import { useTranslation } from 'react-i18next'
 const Educationalservice = ({ gallery }) => {
-  const { t } = useTranslation('educationalservice')
+  const { t , i18n} = useTranslation('educationalservice')
   return (
     <>
       <div className="flex h-auto container">
@@ -79,7 +79,7 @@ const Educationalservice = ({ gallery }) => {
               <p className="font-bold text-red-800 leading-[30px]">
                 {t('title5')}
               </p>
-              <p className="pt-5 pl-5 text-justify leading-[30px]">
+              <p className={`pt-5 ${i18n.language === 'fa' ? 'pl-5': 'pr-5'} text-justify leading-[30px]`}>
                 {t('desc5')}
               </p>
             </div>
@@ -96,10 +96,10 @@ const Educationalservice = ({ gallery }) => {
             </div>
           </div>
 
-          <p className="mb-20 pt-5 leading-[30px]">
+          <span className="mb-20 pt-5 leading-[30px]">
             {t('contact')}
             <p>📧 {t('email')}</p>
-          </p>
+          </span>
         </div>
       </div>
     </>

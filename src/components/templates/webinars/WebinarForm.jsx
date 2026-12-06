@@ -5,7 +5,7 @@ import { AiFillPhone } from 'react-icons/ai'
 import { useTranslation } from 'react-i18next'
 import BreadCrumb from '@/components/modules/BreadCrumb'
 
-const WebinarForm = () => {
+const WebinarForm = ({user}) => {
   const { t, i18n } = useTranslation('webinar')
   return (
     <>
@@ -111,14 +111,14 @@ const WebinarForm = () => {
           </div>
         </div>
 
-        <button className="bg-red-800 px-5 py-3 rounded-[10px] w-[10%] text-white">
+        <button className="bg-red-800 px-5 py-3 rounded-[10px] text-white">
           {t('registerBtn')}
         </button>
 
-        <div className="bg-gray-100 mt-20 mb-20 rounded-[10px] w-full h-[400px]">
-          <div className="flex flex-col justify-center items-center bg-green-600 rounded-[10px] h-[100px] text-white">
-            <p>{t('successTitle')}</p>
-            <p>{t('successDesc')}</p>
+        <div className="bg-gray-100 mt-20 rounded-[10px] w-full h-auto">
+          <div className="flex flex-col justify-center items-center bg-green-600 p-5 rounded-[10px] h-auto text-white">
+            <p >{t('successTitle')}</p>
+            <p className='text-justify'>{t('successDesc')}</p>
           </div>
 
           <div className="flex flex-col">
@@ -137,18 +137,18 @@ const WebinarForm = () => {
               >
                 {t('fullName')}
               </span>{' '}
-              <span>defgdstg</span>{' '}
+              <span>{user.name}</span>{' '}
             </div>
             <div className="pt-2 pb-3">
               <span
-                className={`bg-gray-200 ${
+                className={`bg-gray-200 mt-10 ${
                   i18n.language === 'fa' ? 'mr-3' : 'ml-3'
                 } p-2 font-semibold text-sm`}
               >
                 {' '}
                 {t('phoneLabel')}
               </span>{' '}
-              <span>defgdstg</span>
+              <span>{user.phone}</span>
             </div>
             <div className="pt-2 pb-3">
               <span
@@ -158,7 +158,7 @@ const WebinarForm = () => {
               >
                 {t('emailLabel')}
               </span>{' '}
-              <span>defgdstg</span>
+              <span>{user.email}</span>
             </div>
           </div>
         </div>

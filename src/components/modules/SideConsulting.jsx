@@ -24,7 +24,7 @@ const SideConsulting = () => {
           <div className="">
             <div className="w-full">
               <label
-                for="input-group-1"
+                htmlFor="input-group-1"
                 className="block mb-2 font-bold text-gray-900 dark:text-white text-sm"
               >
                 {t('name')}
@@ -45,7 +45,7 @@ const SideConsulting = () => {
           <div className="">
             <div className="w-full">
               <label
-                for="input-group-1"
+                htmlFor="input-group-1"
                 className="block mb-2 font-bold text-gray-900 dark:text-white text-sm"
               >
                 {t('phone')}
@@ -64,7 +64,7 @@ const SideConsulting = () => {
 
             <div className="w-full">
               <label
-                for="input-group-1"
+                htmlFor="input-group-1"
                 className="block mb-2 font-bold text-gray-900 dark:text-white text-sm"
               >
                 {t('email2')}
@@ -92,7 +92,7 @@ const SideConsulting = () => {
           </div>
           <div className="w-full">
             <label
-              for="input-group-1"
+              htmlFor="input-group-1"
               className="block mb-2 font-bold text-gray-900 dark:text-white text-sm"
             >
               {t('comment')}
@@ -110,3 +110,4 @@ const SideConsulting = () => {
 }
 
 export default SideConsulting
+

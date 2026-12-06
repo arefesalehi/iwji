@@ -15,7 +15,7 @@ const SideComponent = ({ title }) => {
             i18n.language === 'fa' ? 'pr-10' : 'pl-5'
           } items-center bg-red-800  rounded-t-[10px] w-full h-[50px] text-2xl`}
         >
-          <p className="text-white"> {title}</p>
+          <p className="text-white text-lg"> {title}</p>
         </div>
 
         <div className="flex items-center bg-white hover:bg-red-800 mt-10 rounded-[5px] w-[90%] h-[50px] text-md hover:text-white">

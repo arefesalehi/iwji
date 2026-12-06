@@ -31,7 +31,7 @@ const RegisterCourse = ({ courses, user }) => {
   const [RegisterData, setRegisterData] = useState(null)
   const [loading, setLoading] = useState(false)
 
-  const { t } = useTranslation('registercourse')
+  const { t ,i18n } = useTranslation('registercourse')
 
   const resetForm = () => {
     setCourseId('')
@@ -289,7 +289,7 @@ const RegisterCourse = ({ courses, user }) => {
           loading ? 'opacity-50 cursor-not-allowed' : ''
         }`}
       >
-        {loading ? `${t('submitting')}` : `${t('submit')}`}
+          {i18n.language === 'fa' && loading ?" در حال ثبت ": 'ثبت'}
       </button>
 
       {/* کارت نمایش اطلاعات ثبت نام شده */}

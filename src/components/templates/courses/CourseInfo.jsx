@@ -15,14 +15,14 @@ const CourseInfo = ({ course }) => {
           {t('courseInfo')}
         </p>
       </h1>
-      <div className="bg-white [box-shadow:rgba(60,_64,_67,_0.3)_0px_1px_2px_0px,_rgba(60,_64,_67,_0.15)_0px_1px_3px_1px] mt-10 mb-20 p-10 rounded-[20px] w-full h-auto text-md text-justify">
+      <div className="bg-white mt-10 mb-20 p-10 rounded-[20px] w-full h-auto text-md text-justify [box-shadow:rgba(60,_64,_67,_0.3)_0px_1px_2px_0px,_rgba(60,_64,_67,_0.15)_0px_1px_3px_1px]">
         {course?.shortName === 'IWE' && (
           <>
             <h1 className="mt-5 mb-2 font-semibold text-gray-900 text-base lg:text-lg">
               🏗️{t('IWEtitle')}
             </h1>
 
-            <p className="py-2">{'IWEdesc1'}</p>
+            <p className="py-2">{t('IWEdesc1')}</p>
             <p className="py-2">{t('IWEdesc2')}</p>
 
             <h1 className="mt-5 mb-2 font-semibold text-red-800 text-base lg:text-lg">

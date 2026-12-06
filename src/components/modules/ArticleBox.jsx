@@ -10,7 +10,7 @@ const ArticleBox = ({ title, createdAt, _id, publish, creator }) => {
   const { t, i18n } = useTranslation('article')
   return (
     <>
-      <div className="relative flex justify-center items-center mt-2 mb-10 rounded-[20px] w-full lg:w-[33%] h-[380px]">
+      <div className="relative flex justify-center items-center mt-2 mb-10 rounded-[20px] w-full sm:w-[50%] lg:w-[33%] h-[380px]">
         <div className="top-2 left-[15px] sm:left-[35px] md:left-[55px] lg:left-4 2xl:left-6 z-0 absolute bg-gray-400 rounded-[20px] w-[80%] h-[380px] xl"></div>
 
         <div className="z-10 relative bg-white mt-10 border border-gray-200 rounded-[20px] w-[82%] h-[380px]">
