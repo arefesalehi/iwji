@@ -6,7 +6,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { IoMdTime } from 'react-icons/io'
 
-const ArticleBox = ({ title, createdAt, _id, publish, creator }) => {
+const ArticleBox = ({ title, createdAt, _id,img, publish, creator }) => {
   const { t, i18n } = useTranslation('article')
   return (
     <>
@@ -16,7 +16,7 @@ const ArticleBox = ({ title, createdAt, _id, publish, creator }) => {
         <div className="z-10 relative bg-white mt-10 border border-gray-200 rounded-[20px] w-[82%] h-[380px]">
           <div className="flex justify-center">
             <Image
-              src="/images/sad-300x176.jpg"
+              src={img}
               width={320}
               height={150}
               alt="pic"

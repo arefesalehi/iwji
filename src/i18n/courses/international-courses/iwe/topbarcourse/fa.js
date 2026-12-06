@@ -10,6 +10,6 @@ const fa = {
   courseInfo: "اطلاعات دوره",
   courseDetail: "توضیحات بیشتر",
   courseSupport: "پشتیبانی دوره",
-  courseComment: "دیدگاه ها",
+  courseComment: "دیدگاه ",
 }
 export default fa

@@ -3,11 +3,13 @@ import React from 'react'
 import RegisterCourse from '@/components/templates/courses/RegisterCourse'
 import courseModel from '@/models/course'
 import { authUser } from '@/utils/serverHelpers'
+import ConnectToDB from '@/configs/db'
 
 
 export default async function Page() {
-  const courses = await courseModel.find({})
+  await ConnectToDB()
   const user = await authUser()
+  const courses = await courseModel.find({})
 
   return (
     <>
